@@ -1,0 +1,2 @@
+CREATE SEQUENCE core.process_identity AS BIGINT START WITH 1000 INCREMENT BY 1;
+GRANT USAGE, SELECT ON SEQUENCE core.process_identity TO traqr;

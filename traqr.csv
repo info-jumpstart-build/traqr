@@ -1,0 +1,105 @@
+TABLE_CATALOG,TABLE_SCHEMA,TABLE_NAME,TABLE_LABEL,NAV_MENU,COLUMN_NAME,COLUMN_LABEL,FK_TYPE,FK_TABLE,TEST_DATA_SET,ORDINAL_POSITION,COLUMN_DEFAULT,RWK,IS_NULLABLE,DATA_TYPE,MSSQL_DATA_TYPE,CHARACTER_MAXIMUM_LENGTH,URI,IS_AUDITED
+traqr,app,team,Team,Projects,id,Team ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,team,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,100,,1
+traqr,app,team,,,description,Description,,,,3,NULL,0,YES,VARCHAR,nvarchar,500,,1
+traqr,app,role,Role,Projects,id,Role ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,role,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,member,Member,Projects,id,Member ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,member,,,team_id,Team,parent,team,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,member,,,first_name,First Name,,,firstnames,3,NULL,1,NO,VARCHAR,nvarchar,50,,1
+traqr,app,member,,,last_name,Last Name,,,lastnames,4,NULL,1,NO,VARCHAR,nvarchar,50,,1
+traqr,app,member,,,email,Email,,,emailAddresses,5,NULL,0,NO,VARCHAR,nvarchar,100,,1
+traqr,app,member,,,role_id,Role,enum,role,,6,1,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,project_status,Project Status,Projects,id,Project Status ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,project_status,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,project,Project,Projects,id,Project ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,project,,,team_id,Team,parent,team,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,project,,,name,Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,200,,1
+traqr,app,project,,,description,Description,,,,4,NULL,0,YES,TEXT,nvarchar,NULL,,1
+traqr,app,project,,,status_id,Status,enum,project_status,,5,1,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,project,,,start_date,Start Date,,,,6,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,project,,,target_date,Target Date,,,,7,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,component,Component,Projects,id,Component ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,component,,,project_id,Project,parent,project,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,component,,,name,Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,100,,1
+traqr,app,component,,,description,Description,,,,4,NULL,0,YES,VARCHAR,nvarchar,500,,1
+traqr,app,component,,,default_assignee_id,Default Assignee,enum,member,,5,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,version,Version,Projects,id,Version ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,version,,,project_id,Project,parent,project,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,version,,,name,Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,50,,1
+traqr,app,version,,,description,Description,,,,4,NULL,0,YES,VARCHAR,nvarchar,500,,1
+traqr,app,version,,,release_date,Release Date,,,,5,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,version,,,released,Released,,,,6,0,0,NO,BOOLEAN,bit,NULL,,1
+traqr,app,epic_status,Epic Status,Projects,id,Epic Status ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,epic_status,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,epic,Epic,Projects,id,Epic ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,epic,,,project_id,Project,parent,project,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,epic,,,name,Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,200,,1
+traqr,app,epic,,,description,Description,,,,4,NULL,0,YES,TEXT,nvarchar,NULL,,1
+traqr,app,epic,,,status_id,Status,enum,epic_status,,5,1,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,epic,,,color,Color,,,,6,NULL,0,YES,VARCHAR,nvarchar,20,,1
+traqr,app,epic,,,start_date,Start Date,,,,7,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,epic,,,target_date,Target Date,,,,8,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,sprint_status,Sprint Status,Projects,id,Sprint Status ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,sprint_status,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,sprint,Sprint,Projects,id,Sprint ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,sprint,,,project_id,Project,parent,project,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,sprint,,,name,Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,100,,1
+traqr,app,sprint,,,goal,Goal,,,,4,NULL,0,YES,VARCHAR,nvarchar,500,,1
+traqr,app,sprint,,,start_date,Start Date,,,,5,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,sprint,,,end_date,End Date,,,,6,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,sprint,,,status_id,Status,enum,sprint_status,,7,1,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,board_type,Board Type,Projects,id,Board Type ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,board_type,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,board,Board,Projects,id,Board ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,board,,,project_id,Project,parent,project,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,board,,,name,Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,100,,1
+traqr,app,board,,,type_id,Type,enum,board_type,,4,1,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,task_status,Task Status,Projects,id,Task Status ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_status,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,priority,Priority,Projects,id,Priority ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,priority,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,task,Task,Projects,id,Task ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,task,,,project_id,Project,parent,project,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,task,,,title,Title,,,,3,NULL,1,NO,VARCHAR,nvarchar,255,,1
+traqr,app,task,,,description,Description,,,,4,NULL,0,YES,TEXT,nvarchar,NULL,,1
+traqr,app,task,,,status_id,Status,enum,task_status,,5,1,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,task,,,priority_id,Priority,enum,priority,,6,1,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,task,,,assigned_to,Assigned To,enum,member,,7,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,task,,,due_date,Due Date,,,,8,NULL,0,YES,DATE,date,NULL,,1
+traqr,app,task,,,estimate_hours,Estimate (hrs),,,,9,NULL,0,YES,NUMERIC,decimal,NULL,,1
+traqr,app,task,,,epic_id,Epic,parent,epic,,10,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,task,,,sprint_id,Sprint,parent,sprint,,11,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,task,,,parent_task_id,Parent Task,parent,task,,12,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,task,,,component_id,Component,enum,component,,13,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,task,,,fix_version_id,Fix Version,enum,version,,14,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,label,Label,Projects,id,Label ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,label,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,task_label,Task Labels,,id,Task Label ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_label,,,task_id,Task,map,task,,2,NULL,1,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_label,,,label_id,Label,map,label,,3,NULL,1,NO,BIGINT,bigint,NULL,,0
+traqr,app,link_type,Link Type,Projects,id,Link Type ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,link_type,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+traqr,app,task_link,Task Link,,id,Task Link ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_link,,,task_id,Task,map,task,,2,NULL,1,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_link,,,related_task_id,Related Task,map,task,,3,NULL,1,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_link,,,link_type_id,Link Type,enum,link_type,,4,1,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_watcher,Task Watcher,,id,Task Watcher ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_watcher,,,task_id,Task,map,task,,2,NULL,1,NO,BIGINT,bigint,NULL,,0
+traqr,app,task_watcher,,,member_id,Member,map,member,,3,NULL,1,NO,BIGINT,bigint,NULL,,0
+traqr,app,comment,Comment,,id,Comment ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,comment,,,task_id,Task,parent,task,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,comment,,,author_id,Author,enum,member,,3,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,comment,,,body,Comment,,,,4,NULL,0,NO,TEXT,nvarchar,NULL,,1
+traqr,app,attachment,Attachment,,id,Attachment ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,attachment,,,task_id,Task,parent,task,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,attachment,,,file_name,File Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,255,,1
+traqr,app,attachment,,,file_url,File URL,,,,4,NULL,0,NO,VARCHAR,nvarchar,500,,1
+traqr,app,attachment,,,uploaded_by,Uploaded By,enum,member,,5,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,attachment,,,file_size,File Size (bytes),,,,6,NULL,0,YES,BIGINT,bigint,NULL,,1
+traqr,app,worklog,Worklog,,id,Worklog ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,worklog,,,task_id,Task,parent,task,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+traqr,app,worklog,,,member_id,Member,enum,member,,3,NULL,0,NO,BIGINT,bigint,NULL,,1
+traqr,app,worklog,,,work_date,Work Date,,,,4,NULL,1,NO,DATE,date,NULL,,1
+traqr,app,worklog,,,hours_spent,Hours Spent,,,,5,NULL,0,NO,NUMERIC,decimal,NULL,,1
+traqr,app,worklog,,,description,Description,,,,6,NULL,0,YES,VARCHAR,nvarchar,500,,1

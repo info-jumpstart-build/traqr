@@ -1,0 +1,2 @@
+CREATE SEQUENCE app.comment_identity AS BIGINT START WITH 1000 INCREMENT BY 1;
+GRANT USAGE, SELECT ON SEQUENCE app.comment_identity TO traqr;
