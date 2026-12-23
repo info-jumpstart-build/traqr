@@ -1,36 +1,76 @@
 # ===== Rust =====
-/target/
-target
+# Dir-only, any depth: catches gen/server/*/target, gen/tools/*/target, etc.
+# (The previous "/target/" only matched the repo root, and a bare "target"
+# would also swallow any file that happened to be named "target".)
+target/
 **/*.rs.bk
 *.pdb
-Cargo.lock  # remove this line if building a library/binary meant to be reproducible; keep ignored for libs, commit for binaries
+*.profraw
 
-# ===== Node / React =====
+# Cargo.lock is intentionally NOT ignored. Every crate here (api, scheduler,
+# scriptagent, import, export) is a binary, and the Rust convention is to
+# commit the lockfile for binaries so builds are reproducible. All five are
+# already tracked.
+#
+# Note: the previous version of this file had
+#     Cargo.lock  # remove this line if building a library...
+# which never worked -- .gitignore has no trailing-comment syntax, so git
+# treated the whole line, comment included, as a literal filename and matched
+# nothing. Removed rather than "fixed" because committing them is correct.
+
+# ===== Node =====
 node_modules/
+.pnpm-store/
+.npm/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-.pnpm-store/
 
-# Production builds
-/build/
-/dist/
-/out/
+# ===== Web build output =====
+# Anchored to the web projects (gen/web, bin/web, claude/web, usr/web) rather
+# than a blanket "dist/", which would also swallow the vendored, deliberately
+# tracked bin/web/public/lib/bootstrap/dist.
+/*/web/dist/
+/*/web/build/
+dist-ssr/
 
-# React / Vite / CRA
+# Vite / bundler caches and scratch files
+.vite/
 .cache/
 .parcel-cache/
 .next/
 .nuxt/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+# Vite transpiles vite.config.ts to a temp file next to it on each run.
+vite.config.*.timestamp-*.mjs
+
+# ===== Runtime artifacts =====
+# Written by bin/start.sh and friends while the servers are running.
+*.pid
+*.out
 
 # ===== Environment & secrets =====
 .env
-.env.local
-.env.*.local
-.env.development
-.env.production
+.env.*
+*.local
+!.env.example
 *.pem
+*.key
+# Per-environment web runtime config (Auth0 domain/clientId, apiBaseUrl).
+# Scoped to public/ so it cannot accidentally shadow an unrelated config.json.
+**/public/config.json
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Testing / coverage =====
+coverage/
+*.lcov
+.nyc_output/
 
 # ===== Editor / IDE =====
 .vscode/
@@ -43,20 +83,3 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# ===== Logs =====
-*.log
-logs/
-
-# ===== Testing / coverage =====
-coverage/
-*.lcov
-.nyc_output/
-
-# ===== Misc =====
-*.tsbuildinfo
-.turbo/
-.eslintcache
-
-#
-config.json

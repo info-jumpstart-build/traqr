@@ -1,0 +1,6 @@
+id,name,txn_id
+100,Blocks,100
+101,Is Blocked By,101
+102,Relates To,102
+103,Duplicates,103
+104,Is Duplicated By,104

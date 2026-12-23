@@ -1,0 +1,26 @@
+id,task_id,author_id,body,txn_id
+100,100,101,Schema looks good. Let's make sure refresh tokens are hashed at rest before we merge.,100
+101,100,100,Approved -- nice work tightening the rotation window to 15 minutes.,101
+102,101,102,"Started on the endpoint, should have a draft PR up by Wednesday.",102
+103,101,101,"Make sure we invalidate the old token immediately after rotation, not just on next use.",103
+104,104,100,Confirmed with finance that exponential backoff caps at 5 retries over 24h.,104
+105,105,101,Aggregation job is running but we're seeing drift on partial-month usage. Investigating.,105
+106,107,103,Repro'd locally -- looks like a race in the email queue consumer. Writing up findings.,106
+107,107,100,"Thanks for digging in, this has been reported by two customers this week.",107
+108,109,101,Blocked on the intermittent 500s in staging before we can ship rotation.,108
+109,109,102,Can reproduce about 1 in 20 requests. Adding more logging around the introspection cache.,109
+110,110,101,POC connects to the events topic fine. Latency is higher than expected under load though.,110
+111,114,105,Offline write queue handles airplane mode correctly in my testing.,111
+112,115,106,Conflict resolution UI needs a design review before we call this done -- pulling in Lucas.,112
+113,115,107,"Looked at the mockups, LGTM. One nit: the 'keep both' button copy is unclear.",113
+114,116,107,"Rich payload support is in progress, image previews are the trickiest part.",114
+115,118,106,Race condition happens when the app backgrounds mid-refresh. Adding a mutex.,115
+116,121,110,"New hero section is live on staging, would love eyes before Monday's launch.",116
+117,122,109,LCP is down to 1.6s after lazy-loading the hero video. Nice improvement.,117
+118,123,108,"A/B test is configured for 50/50 split, starting Monday.",118
+119,124,110,"Progress indicator looks great on desktop, checking mobile breakpoints next.",119
+120,126,109,Fixed -- turned out to be a stale href in the mobile nav partial.,120
+121,129,106,Crash only repros on iOS 17 devices after 10+ min backgrounded. Investigating memory pressure.,121
+122,103,100,Let's get this migration guide drafted before we start rolling OAuth2 out to partners.,122
+123,111,101,Confluent Schema Registry seems like the simplest option given our existing Kafka setup.,123
+124,127,111,"Kicking off the accessibility audit with axe-core, will file issues as I find them.",124

@@ -1,0 +1,31 @@
+id,project_id,title,description,status_id,priority_id,assigned_to,due_date,estimate_hours,epic_id,sprint_id,parent_task_id,component_id,fix_version_id,txn_id
+100,100,Design refresh-token rotation schema,"Define token lifetime, rotation window, and storage format.",104,103,101,2026-07-20,8,100,101,,100,100,100
+101,100,Implement refresh-token rotation endpoint,Build the /auth/token/rotate endpoint per the approved schema.,101,103,101,2026-08-18,13,100,100,100,100,101,101
+102,100,Add refresh-token revocation on logout,Revoke all active refresh tokens when a user logs out.,100,102,102,2026-08-20,5,100,100,100,100,101,102
+103,100,Write OAuth2 migration guide for API consumers,Doc for partners migrating from legacy tokens to OAuth2.,100,101,,,3,100,,,,,103
+104,100,Billing webhook retry with exponential backoff,"Retry failed billing webhooks with backoff, cap at 5 attempts.",104,103,102,2026-07-25,8,101,101,,101,100,104
+105,100,Metered usage aggregation job,Nightly job to aggregate metered usage for billing.,101,102,101,2026-08-22,13,101,100,,101,101,105
+106,100,Billing plan upgrade/downgrade proration,Prorate charges when a customer changes plans mid-cycle.,100,102,,,8,101,,,101,,106
+107,100,Investigate flaky notification delivery test,Notification integration test fails intermittently in CI.,102,103,103,2026-08-16,3,,100,,102,,107
+108,100,Design audit log event schema,Define the event shape for the immutable audit trail.,100,102,100,,5,107,107,,,,108
+109,100,Fix intermittent 500 on token introspection endpoint,"Introspection endpoint 500s under load, ~1 in 20 requests.",103,104,101,2026-08-17,5,,100,,100,,109
+110,101,POC Kafka connector for events topic,Prototype a Kafka Connect source for the events topic.,101,102,102,2026-08-15,20,102,102,,103,102,110
+111,101,Evaluate schema registry options,Compare Confluent Schema Registry vs. self-hosted Avro registry.,100,101,101,,5,102,,,103,,111
+112,101,Design streaming transform DAG,Lay out the transform stages replacing the nightly batch job.,100,102,101,,8,102,,,104,,112
+113,101,Decommission legacy nightly batch job,Turn off the old cron-based ETL once streaming is live.,100,101,,,3,102,,,103,107,113
+114,102,Implement offline write queue,Queue writes locally and flush when connectivity returns.,104,103,105,2026-08-01,13,103,104,,105,103,114
+115,102,Conflict resolution UI for offline edits,Surface a merge UI when local and server edits conflict.,104,102,106,2026-08-03,8,103,104,114,106,103,115
+116,102,Rich push notification payload support,Support images and action buttons in push payloads.,101,103,107,2026-08-19,8,104,103,,107,104,116
+117,102,Deep link routing from push notifications,Route taps on rich push notifications to the right screen.,100,102,105,2026-08-25,5,104,,116,107,104,117
+118,102,Fix push token refresh race condition,Token refresh mid-background can drop the push token.,102,104,106,2026-08-16,3,104,103,,107,,118
+119,102,Polish empty states across iOS screens,Add friendly empty-state illustrations and copy.,100,101,107,,3,,,,105,,119
+120,102,Android background sync battery usage audit,Profile battery impact of the background sync service.,100,102,106,,5,,103,,106,,120
+121,103,Homepage hero section redesign,Implement the new hero section per the approved mockups.,104,102,110,2026-07-30,5,105,106,,108,105,121
+122,103,Improve homepage LCP under 2s,Lazy-load hero video and optimize critical CSS.,104,103,109,2026-08-02,8,105,106,,108,105,122
+123,103,Onboarding funnel A/B test setup,Configure a 50/50 split test for the new signup flow.,101,103,108,2026-08-18,8,106,105,,109,,123
+124,103,Add progress indicator to signup wizard,Show step progress across the multi-step signup form.,101,102,110,2026-08-19,5,106,105,123,109,,124
+125,103,Instrument onboarding funnel analytics events,Track step-level drop-off for the new onboarding flow.,100,102,109,,5,106,,123,109,,125
+126,103,Fix broken pricing page link on mobile nav,Pricing link 404s from the mobile hamburger menu.,102,104,109,2026-08-16,2,,105,,108,,126
+127,103,Accessibility audit for marketing pages,Run an axe-core audit across the marketing site.,100,101,111,,8,,,,108,,127
+128,100,Update API rate limit error messages,Return a clearer 429 body with retry-after guidance.,100,101,102,,2,,,,100,,128
+129,102,Crash on app resume after long background,App crashes resuming after 10+ minutes backgrounded on iOS 17.,103,104,106,2026-08-14,5,,103,,106,,129

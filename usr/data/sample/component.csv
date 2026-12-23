@@ -1,0 +1,11 @@
+id,project_id,name,description,default_assignee_id,txn_id
+100,100,Authentication,"Login, sessions, and access tokens",101,100
+101,100,Billing,Subscription and invoicing services,102,101
+102,100,Notifications,"Email, SMS, and push notification delivery",101,102
+103,101,Ingestion,Source connectors and batch loaders,102,103
+104,101,Transform,Streaming transform jobs,101,104
+105,102,iOS Client,SwiftUI native client,105,105
+106,102,Android Client,Kotlin native client,106,106
+107,102,Push Sync,Background sync and offline support,106,107
+108,103,Marketing Site,Public marketing pages,110,108
+109,103,Onboarding,New user signup and setup flow,109,109

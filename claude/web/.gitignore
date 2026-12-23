@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Vite writes these when it transpiles vite.config.ts; they are transient.
+vite.config.ts.timestamp-*.mjs

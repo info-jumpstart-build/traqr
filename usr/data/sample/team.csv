@@ -1,0 +1,4 @@
+id,name,description,txn_id
+100,Platform Engineering,Builds and maintains core infrastructure and shared services,100
+101,Mobile Apps,iOS and Android application development,101
+102,Growth,"Marketing site, onboarding, and growth experiments",102

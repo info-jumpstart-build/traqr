@@ -1,13 +1,11 @@
-TARGETDIR=./bin/Debug/net9.0
-
 default: generate
 
 generate:
-	@jumpstart ./traqr.csv database-pgsql
-	@jumpstart ./traqr.csv server-rust
-	@jumpstart ./traqr.csv web-nodejs
-	@jumpstart ./traqr.csv tools-rust
-	@jumpstart ./traqr.csv test-rust
+	@jumpstart --noauth ./traqr.csv database-pgsql
+	@jumpstart --noauth ./traqr.csv server-rust
+	@jumpstart --noauth ./traqr.csv web-nodejs
+	@jumpstart --noauth ./traqr.csv tools-rust
+	@jumpstart --noauth ./traqr.csv test-rust
 
 build:
 	@$(MAKE) -C ./gen/server/api

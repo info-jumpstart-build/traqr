@@ -1,0 +1,5 @@
+id,team_id,name,description,status_id,start_date,target_date,txn_id
+100,100,Core API Platform,Shared REST/GraphQL API platform used by all client apps,101,2026-01-05,2026-12-18,100
+101,100,Data Pipeline Revamp,Modernize ETL pipelines onto the new streaming architecture,100,2026-06-01,2027-02-01,101
+102,101,Traqr Mobile App,Native iOS and Android app for on-the-go project tracking,101,2025-11-01,2026-10-30,102
+103,102,Website Relaunch,Marketing site redesign and onboarding funnel overhaul,101,2026-03-01,2026-09-15,103

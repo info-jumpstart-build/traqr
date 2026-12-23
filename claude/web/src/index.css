@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Values are bare "R G B" triplets so Tailwind's
+   rgb(var(--token) / <alpha-value>) wiring can apply opacity modifiers.
+   --------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --canvas: 247 248 250;
+    --surface: 255 255 255;
+    --surface-raised: 255 255 255;
+    --surface-sunken: 241 243 246;
+    --surface-hover: 238 241 245;
+
+    --line: 226 230 236;
+    --line-strong: 205 211 220;
+
+    --ink: 23 28 38;
+    --ink-muted: 91 101 118;
+    --ink-subtle: 138 148 164;
+
+    --accent: 61 99 235;
+    --accent-hover: 45 82 214;
+    --accent-ink: 255 255 255;
+
+    --success: 22 145 96;
+    --warning: 200 128 12;
+    --danger: 214 63 63;
+    --info: 27 133 199;
+    --purple: 129 79 216;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --canvas: 13 16 22;
+    --surface: 21 25 33;
+    --surface-raised: 27 32 42;
+    --surface-sunken: 16 20 27;
+    --surface-hover: 34 40 52;
+
+    --line: 39 46 59;
+    --line-strong: 56 65 82;
+
+    --ink: 232 236 243;
+    --ink-muted: 152 163 181;
+    --ink-subtle: 108 119 137;
+
+    --accent: 96 133 255;
+    --accent-hover: 124 155 255;
+    --accent-ink: 10 14 22;
+
+    --success: 52 183 128;
+    --warning: 226 160 45;
+    --danger: 240 106 106;
+    --info: 76 173 236;
+    --purple: 165 122 245;
+
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: rgb(var(--line));
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Focus rings: visible for keyboard users, invisible for mouse clicks. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-canvas;
+  }
+
+  ::selection {
+    @apply bg-accent/25;
+  }
+}
+
+@layer components {
+  /* Thin, unobtrusive scrollbars that match the surface palette. */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--line-strong));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--ink-subtle));
+    background-clip: content-box;
+  }
+
+  /* Applied to a card while it is being dragged. */
+  .is-dragging {
+    @apply opacity-40 saturate-50;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-surface-sunken;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--surface-hover) / 0.9),
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

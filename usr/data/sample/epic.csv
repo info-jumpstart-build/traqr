@@ -1,0 +1,9 @@
+id,project_id,name,description,status_id,color,start_date,target_date,txn_id
+100,100,OAuth2 Migration,Move all clients to OAuth2 + refresh tokens,101,#4C6EF5,2026-01-05,2026-03-01,100
+101,100,Usage-Based Billing,Support metered billing plans,100,#F59F00,2026-04-01,2026-07-01,101
+102,101,Streaming Ingestion,Replace batch loaders with Kafka streams,100,#12B886,2026-06-15,2026-10-01,102
+103,102,Offline Mode,Full offline read/write with sync,102,#845EF7,2025-11-01,2026-02-01,103
+104,102,Push Notification Overhaul,Rich push with deep links,101,#FA5252,2026-03-01,2026-06-01,104
+105,103,Homepage Redesign,New homepage and nav,102,#228BE6,2026-03-01,2026-04-15,105
+106,103,Self-Serve Onboarding,Reduce time-to-value for new signups,101,#FD7E14,2026-05-01,2026-08-01,106
+107,100,Audit Logging,Immutable audit trail for admin actions,100,#495057,2026-08-01,2026-10-01,107
